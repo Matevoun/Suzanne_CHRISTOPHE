@@ -62,4 +62,8 @@ Mathieu CHARREYRE - Petit-neveu de Suzanne CHRISTOPHE, propriétaire de la colle
 ## Objectif du site
 Préserver le patrimoine artistique familial, présenter l'œuvre d'une artiste méconnue mais talentueuse, et faciliter la découverte de ses aquarelles pour les amateurs d'art et collectionneurs.
 
-Motivation personnelle du créateur : Mon Père, le Dr Henri CHARREYRE, m'a fait promettre littéralement sur son lit de mort de ne jamais me séparer des œuvres de sa Tante adorée, Suzanne CHRISTOPHE (sœur de sa Mère adorée aussi). Voilà pourquoi je créé ce site et repertorie ses œuvres. Et pas du tout comme certains peuvent le dire pour valoriser son travail et vendre ses œuvres. C'est pour mon Père.
+Motivation personnelle du créateur : Mon Père, le Dr Henri CHARREYRE, m'a fait promettre littéralement sur son lit de mort de ne jamais me séparer des oeuvres de sa Tante adorée, Suzanne CHRISTOPHE (soeur de sa Mère adorée aussi). Voilà pourquoi je créé ce site et repertorie ses oeuvres. Et pas du tout comme certains peuvent le dire pour valoriser son travail et vendre ses oevres. C'est uniquement pour mon Père.
+
+## Dépôt Github public
+
+- https://github.com/Matevoun/Suzanne_CHRISTOPHE
