@@ -1,0 +1,9 @@
+img/Signature_1.webp|Signature Ruelle ombragée||Paraphe au pinceau
+img/Signature_2.webp|Signature Tour crénelée au loin||Paraphe au pinceau
+img/Signature_3.webp|Signature Place du Tertre a Montmartre|1944|Paraphe au pinceau
+img/Signature_4.webp|Signature Cour intérieure du château de Carrouges||Paraphe au pinceau
+img/Signature_5.webp|Signature Quartier de la Trinité & Saint-Lazare||Paraphe au pinceau
+img/Signature_6.webp|Signature Le Port de Dinan||Paraphe au pinceau
+img/Signature_7.webp|Signature La Rotonde de la fontaine Saint-Jean||Paraphe au pinceau
+img/Signature_8.webp|Signature Les jardins du château de Carrouges||Paraphe au pinceau
+img/Signature_9.webp|Signature Rue de l'église||Paraphe au pinceau

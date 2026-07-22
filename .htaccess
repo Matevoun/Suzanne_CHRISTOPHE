@@ -1,0 +1,41 @@
+# .htaccess pour suzannechristophe.fr
+# Configuration Apache - Redirections & Sécurité
+
+# Activation du module de réécriture
+RewriteEngine On
+
+# Redirection WWW vers non-WWW
+# Exemple: www.suzannechristophe.fr → suzannechristophe.fr
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# Redirection HTTP vers HTTPS
+# Force l'utilisation du protocole sécurisé
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Désactivation de la signature Apache (sécurité)
+ServerSignature Off
+
+# Protection contre le hotlinking d'images (optionnel)
+# RewriteCond %{HTTP_REFERER} !^$
+# RewriteCond %{HTTP_REFERER} !^https?://(www\.)?suzannechristophe\.fr [NC]
+# RewriteRule \.(jpg|jpeg|png|webp|gif|svg)$ - [F,L]
+
+# Expiration du cache pour les images et CSS (performances)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Compression Gzip (performances)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript
+</IfModule>
+
+# Encodage UTF-8 pour les fichiers texte (llms.txt, etc.)
+AddCharset UTF-8 .txt

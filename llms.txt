@@ -1,0 +1,65 @@
+# Suzanne CHRISTOPHE - Aquarelliste Française (1900-1956)
+
+## Vue d'ensemble du site
+Ce site web présente l'œuvre et la biographie de Suzanne CHRISTOPHE, aquarelliste française du XXe siècle. Il s'agit d'un site vitrine statique créé par Mathieu CHARREYRE, petit-neveu de l'artiste, pour préserver et partager sa collection familiale d'aquarelles.
+
+URL : https://suzannechristophe.fr
+
+## Biographie de Suzanne CHRISTOPHE
+- **Nom complet** : Suzanne Renée CHRISTOPHE
+- **Naissance** : 15 juillet 1900 à Yerres (Essonne, France)
+- **Décès** : 22 juillet 1956 à Carrouges (Orne, France)
+- **Nationalité** : Française
+- **Profession** : Aquarelliste et peintre
+- **Formation** : Élève de Élisabeth DUPUY (dite Zabeth), Louise STELLA-SAMSON et Louis Agricol MONTAGNE
+- **Carrière** :
+  - Sociétaire de la Société des Artistes Français depuis 1931
+  - Expositions au Salon des Artistes Français (1927-1945)
+  - Mention honorable 1939 (aquarelle)
+  - Participante aux concours d'art des Jeux Olympiques de Los Angeles 1932 (représentant la Belgique)
+  - Mentionnée dans le dictionnaire Bénézit
+
+## Œuvre artistique
+Suzanne CHRISTOPHE était spécialisée dans l'aquarelle, avec un style léger et lumineux. Ses thèmes principaux :
+- Bouquets de fleurs (anémones, etc.)
+- Paysages normands
+- Paysages provençaux
+- Paysages parisiens
+
+## Structure du site
+- **Header** : Titre et sous-titre avec dates clés
+- **Section bio** : Biographie détaillée avec liens externes (Wikipédia, Olympedia, Bénézit, Geneanet)
+- **Galerie** : Collection d'aquarelles avec lightbox
+- **Signatures** : Exemples de signatures de l'artiste
+- **Footer** : Crédits, réseaux sociaux (Instagram, Pinterest)
+
+## Fonctionnalités techniques
+- Design responsive (mobile-first)
+- Galerie dynamique chargée depuis data/toiles.txt
+- Signatures aléatoires depuis data/signatures.txt
+- Navigation flottante
+- Lightbox pour les images
+- Liens externes avec badges stylisés
+
+## SEO et métadonnées
+- Titre : "Suzanne CHRISTOPHE - Aquarelliste Française 1900-1956"
+- Description : "Suzanne CHRISTOPHE (1900-1956), aquarelliste Française sociétaire des Artistes Français, mentionnée dans le Bénézit. Participante JO d'art 1932. Bouquets de fleurs et paysages."
+- Keywords : Suzanne CHRISTOPHE, aquarelle, peintre Française, Jeux Olympiques 1932, Olympiades art, anémones, Yerres, Carrouges, Paris, fleurs, paysages normands, paysages provençaux, collection familiale, CHRISTOPHE, CHARREYRE, Société des Artistes Français, Salon des artistes Français, Salon de l'Union des Femmes Peintres et Sculpteurs, ÉLISABETH Zabeth DUPUY, LOUISE STELLA-SAMSON, LOUIS AGRICOL MONTAGNE, Bénézit
+- Schema.org : Profil Person avec œuvres, affiliations, récompenses
+
+## Créateur
+Mathieu CHARREYRE - Petit-neveu de Suzanne CHRISTOPHE, propriétaire de la collection familiale, développeur web bénévole.
+
+## Liens externes clés
+- Wikipédia : https://fr.wikipedia.org/wiki/Suzanne_Christophe
+- Olympedia : https://www.olympedia.org/athletes/920111
+- Bénézit : https://www.oxfordartonline.com/benezit/display/10.1093/benz/9780199773787.001.0001/acref-9780199773787-e-00038030
+- Geneanet : https://gw.geneanet.org/casio_w?lang=fr&n=christophe&nz=charreyre+lesage&oc=0&p=suzanne+renee&pz=ambre+alfreda+anne&type=fiche
+- Gazette Drouot : https://www.gazette-drouot.com/lots/12447368-suzanne-christophe-xix-xx-----
+- Instagram : https://www.instagram.com/suzanne_christophe/
+- Pinterest : https://fr.pinterest.com/Suzanne_CHRISTOPHE/
+
+## Objectif du site
+Préserver le patrimoine artistique familial, présenter l'œuvre d'une artiste méconnue mais talentueuse, et faciliter la découverte de ses aquarelles pour les amateurs d'art et collectionneurs.
+
+Motivation personnelle du créateur : Mon Père, le Dr Henri CHARREYRE, m'a fait promettre littéralement sur son lit de mort de ne jamais me séparer des œuvres de sa Tante adorée, Suzanne CHRISTOPHE (sœur de sa Mère adorée aussi). Voilà pourquoi je créé ce site et repertorie ses œuvres. Et pas du tout comme certains peuvent le dire pour valoriser son travail et vendre ses œuvres. C'est pour mon Père.
