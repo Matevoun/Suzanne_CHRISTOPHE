@@ -27,13 +27,14 @@
 
 ## 🎨 Spécificités Projet Suzanne CHRISTOPHE
 - **Thème** : Art, aquarelles, patrimoine familial
-- **Contenu** : Bio artiste, galerie des œuvres (data/toiles.txt, écrite dans index.html), signatures (data/signatures.txt, écrites dans index.html)
+- **Contenu** : Bio artiste, galerie des œuvres (data/toiles.txt, écrite dans index.php), signatures (data/signatures.txt, écrites dans index.php)
 - **Liens externes** : Wikipédia, Olympedia, Bénézit, Geneanet – stylisés avec badges
 - **Analytics** : Google Analytics (G-ZMLFVER3DL)
 - **Réseaux** : Instagram, Pinterest
 
 ## 🏗️ Architecture du Site
-- **index.html** : Page unique avec sections (header, bio, galerie, signatures, footer) et une lightbox `<dialog>` unique
+- **index.php** : page en PHP uniquement pour l'année du copyright (`<?php echo date("Y"); ?>` dans les métas copyright/dcterms.dateCopyrighted et le pied de page) ; le reste est du HTML statique.
+- **index.php** (structure) : Page unique avec sections (header, bio, galerie, signatures, footer) et une lightbox `<dialog>` unique
 - **style.css** : Feuille de style unique, à la racine (variables, flexbox, grid, media queries)
 - **data/** : Fichiers texte sources du contenu (toiles.txt, signatures.txt), conservés comme format de travail
 - **img/** : Aquarelles en taille réelle (WebP), `Suzanne_peint.webp`, signatures `Signature_1.webp` à `Signature_9.webp`
@@ -45,12 +46,12 @@
 - **llms.txt, robots.txt, sitemap.xml, .htaccess** : fichiers annexes
 
 ## 🔄 Gestion du Contenu
-- **Galerie** : écrite directement dans index.html (entre les marqueurs `<!-- GALERIE:DEBUT -->` et `<!-- GALERIE:FIN -->`), générée depuis data/toiles.txt (format: fichier| titre| lieu| date| technique| dimensions| propriétaire| commentaire| forme)
-- **Signatures** : écrites directement dans index.html (entre `<!-- SIGNATURES:DEBUT -->` et `<!-- SIGNATURES:FIN -->`), générées depuis data/signatures.txt (format: fichier| titre| date| note). Le JavaScript en affiche ensuite 3, 2 ou 1 au hasard selon la largeur ; sans JavaScript, les 9 sont visibles
+- **Galerie** : écrite directement dans index.php (entre les marqueurs `<!-- GALERIE:DEBUT -->` et `<!-- GALERIE:FIN -->`), générée depuis data/toiles.txt (format: fichier| titre| lieu| date| technique| dimensions| propriétaire| commentaire| forme)
+- **Signatures** : écrites directement dans index.php (entre `<!-- SIGNATURES:DEBUT -->` et `<!-- SIGNATURES:FIN -->`), générées depuis data/signatures.txt (format: fichier| titre| date| note). Le JavaScript en affiche ensuite 3, 2 ou 1 au hasard selon la largeur ; sans JavaScript, les 9 sont visibles
 - **Mise à jour** : après modification de data/toiles.txt ou data/signatures.txt, régénérer le HTML depuis la racine du site avec `python3 -_Off-line/outils/generer-galerie.py` (Python 3 standard, rien à installer). Le site lui-même reste sans outil de build. Pour une nouvelle œuvre, créer aussi sa miniature dans img/thumbs/ (même nom de fichier, 600 px de large, WebP qualité 80)
 - **Bio** : Texte statique avec liens externes stylisés, repliable via `<details>`/`<summary>` (fonctionne sans JavaScript)
 - **Lightbox** : `<dialog>` natif ouvert par le JavaScript ; sans JavaScript, la vignette ouvre l'image en taille réelle
-- **Cache** : la feuille de style est appelée avec `style.css?v=20270101`. Changer ce numéro de version dans index.html à chaque modification de style.css pour forcer le rechargement chez les visiteurs
+- **Cache** : la feuille de style est appelée avec `style.css?v=20270101`. Changer ce numéro de version dans index.php à chaque modification de style.css pour forcer le rechargement chez les visiteurs
 
 ## ⚠️ Règles Strictes pour le Code
 - **Émojis/Icônes** : JAMAIS d'émojis bruts – utiliser Unicode HTML (ex: &#x2197; pour →)

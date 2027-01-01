@@ -8,11 +8,11 @@
     <link rel="canonical" href="https://suzannechristophe.fr">
     <meta name="robots" content="index,follow">
     <meta name="author" content="Mathieu CHARREYRE">
-    <meta name="copyright" content="Mathieu CHARREYRE &copy;2025-2027">
+    <meta name="copyright" content="Mathieu CHARREYRE &copy;2025-<?php echo date("Y"); ?>">
     <meta name="dcterms.audience" content="Global">
     <meta name="publisher" content="Mathieu CHARREYRE">
     <meta name="dcterms.rightsHolder" content="Mathieu CHARREYRE">
-    <meta name="dcterms.dateCopyrighted" content="2027">
+    <meta name="dcterms.dateCopyrighted" content="<?php echo date("Y"); ?>">
     <meta name="Generator" content="A la main, sous Bloc-Note ;)">
 
     <!-- Social Schema -->
@@ -880,7 +880,7 @@
                 <p>Sociétaire de la Société des Artistes Français depuis 1931 (expositions au Salon de 1927 à 1945, mention honorable 1939), <a href="https://www.oxfordartonline.com/benezit/display/10.1093/benz/9780199773787.001.0001/acref-9780199773787-e-00038030" target="_blank" title="Notice Bénézit de Suzanne CHRISTOPHE" class="bio-link-badge">mentionnée dans le Bénézit</a>, elle était élève de Mlles Zabeth (<a href="https://fr.wikipedia.org/wiki/%C3%89lisabeth_Zabeth" target="_blank" title="Page Wikipédia d'Élisabeth DUPUY (Zabeth)" class="bio-link-badge">Élisabeth DUPUY</a>) et <a href="https://fr.wikipedia.org/wiki/Louise_Stella-Samson" target="_blank" title="Page Wikipédia de Louise STELLA-SAMSON" class="bio-link-badge">Louise STELLA-SAMSON</a>, ainsi que de Mr <a href="https://fr.wikipedia.org/wiki/Louis_Agricol_Montagn%C3%A9" target="_blank" title="Page Wikipédia de Louis Agricol MONTAGNE" class="bio-link-badge">Louis Agricol MONTAGNE</a>.</p>
                 <p>Elle peint principalement des bouquets de fleurs, des paysages normands, provençaux et Parisiens, avec une touche légère et lumineuse. Ce site rassemble les œuvres conservées principalement dans la collection familiale CHARREYRE (je suis le petit-fils de sa sœur Geneviève).</p>
                 <p>Si vous possédez une œuvre de Suzanne ou des informations complémentaires (par exemple, une aquarelle passée en vente chez Drouot comme ce <a href="https://www.gazette-drouot.com/lots/12447368-suzanne-christophe-xix-xx-----" target="_blank" title="Vente Drouot - Bouquet d’anémones par Suzanne CHRISTOPHE" class="bio-link-badge">Bouquet d’anémones</a>), n’hésitez pas à me contacter via <a href="https://mathieu.charreyre.net" title="Carte de visite de Mathieu CHARREYRE" target="_blank" class="bio-link-badge">ma carte de visite</a> – chaque découverte enrichit sa mémoire.</p>
-                <p>Mathieu CHARREYRE – <script>document.write(new Date().getFullYear())</script></p>
+                <p>Mathieu CHARREYRE – <?php echo date("Y"); ?></p>
             </div>
             <img src="img/Suzanne_peint.webp" alt="Suzanne CHRISTOPHE en train de peindre" title="Suzanne CHRISTOPHE en train de peindre" class="bio-photo" width="1080" height="1689" loading="lazy" decoding="async">
         </div>
@@ -1150,7 +1150,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>Collection privée famille CHARREYRE | © <a href="https://mathieu.charreyre.net" target="_blank" title="Mathieu CHARREYRE">Mathieu CHARREYRE</a> <script>document.write(new Date().getFullYear())</script> | <samp><a href="https://suzannechristophe.fr" target="_top" title="Suzanne CHRISTOPHE, Peintre aquarelliste - 1900-1956">suzannechristophe.fr</a></samp></p>
+        <p>Collection privée famille CHARREYRE | © <a href="https://mathieu.charreyre.net" target="_blank" title="Mathieu CHARREYRE">Mathieu CHARREYRE</a> <?php echo date("Y"); ?> | <samp><a href="https://suzannechristophe.fr" target="_top" title="Suzanne CHRISTOPHE, Peintre aquarelliste - 1900-1956">suzannechristophe.fr</a></samp></p>
 
         <!-- Liens sociaux – discrets et élégants -->
         <p class="social-links">

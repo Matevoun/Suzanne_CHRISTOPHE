@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Génère la galerie des œuvres et les signatures directement dans index.html,
+Génère la galerie des œuvres et les signatures directement dans index.php,
 à partir de data/toiles.txt et data/signatures.txt.
 
 Usage (depuis la racine du site) :
@@ -9,12 +9,12 @@ Usage (depuis la racine du site) :
 
 Le script remplace uniquement ce qui se trouve entre les marqueurs
 <!-- GALERIE:DEBUT --> / <!-- GALERIE:FIN --> et
-<!-- SIGNATURES:DEBUT --> / <!-- SIGNATURES:FIN --> dans index.html.
+<!-- SIGNATURES:DEBUT --> / <!-- SIGNATURES:FIN --> dans index.php.
 Il ne touche à rien d'autre. Aucune dépendance : Python 3 standard.
 Les dimensions des miniatures sont lues dans l'en-tête des fichiers WebP.
 
 Il régénère aussi tout le bloc JSON-LD dédié aux œuvres (entrées VisualArtwork),
-placé dans index.html entre les commentaires HTML
+placé dans index.php entre les commentaires HTML
 <!-- OEUVRES-JSONLD:DEBUT --> et <!-- OEUVRES-JSONLD:FIN -->.
 Enfin, il met à jour les images de sitemap.xml entre
 <!-- OEUVRES:DEBUT --> et <!-- OEUVRES:FIN -->.
@@ -161,7 +161,7 @@ def remplacer_jsonld(contenu):
     i = contenu.find(JSONLD_DEBUT)
     j = contenu.find(JSONLD_FIN)
     if i < 0 or j < 0 or j < i:
-        sys.exit('Marqueurs OEUVRES-JSONLD introuvables dans index.html')
+        sys.exit('Marqueurs OEUVRES-JSONLD introuvables dans index.php')
     i += len(JSONLD_DEBUT)
     return contenu[:i] + '\n' + bloc + '\n' + '    ' + contenu[j:], n
 
@@ -283,13 +283,13 @@ def remplacer(contenu, debut, fin, nouveau):
     i = contenu.find(debut)
     j = contenu.find(fin)
     if i < 0 or j < 0 or j < i:
-        sys.exit(f'Marqueurs {debut} / {fin} introuvables dans index.html')
+        sys.exit(f'Marqueurs {debut} / {fin} introuvables dans index.php')
     i += len(debut)
     return contenu[:i] + '\n' + nouveau + '\n' + contenu[j:]
 
 
 def main():
-    chemin = os.path.join(RACINE, 'index.html')
+    chemin = os.path.join(RACINE, 'index.php')
     with open(chemin, encoding='utf-8') as f:
         contenu = f.read()
     galerie, n1 = generer_galerie()
@@ -300,7 +300,7 @@ def main():
     n4 = generer_sitemap()
     with open(chemin, 'w', encoding='utf-8') as f:
         f.write(contenu)
-    print(f'index.html mis à jour : {n1} œuvres, {n2} signatures, {n3} œuvres en JSON-LD ; sitemap.xml : {n4} œuvres + portrait.')
+    print(f'index.php mis à jour : {n1} œuvres, {n2} signatures, {n3} œuvres en JSON-LD ; sitemap.xml : {n4} œuvres + portrait.')
 
 
 if __name__ == '__main__':

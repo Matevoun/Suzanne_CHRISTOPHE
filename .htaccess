@@ -14,6 +14,13 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+# Page d'accueil en PHP (année du copyright dynamique)
+DirectoryIndex index.php index.html
+
+# Redirection de /index.php et de l'ancien /index.html vers la racine
+RewriteCond %{THE_REQUEST} \s/+index\.(php|html)[\s?] [NC]
+RewriteRule ^index\.(php|html)$ / [R=301,L]
+
 # Désactivation de la signature Apache (sécurité)
 ServerSignature Off
 

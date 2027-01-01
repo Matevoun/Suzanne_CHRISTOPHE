@@ -55,7 +55,7 @@ Format : titre — lieu (si connu), date, technique, dimensions, collection. Sou
 Le site présente aussi 9 exemples de signatures de l'artiste (paraphe au pinceau), relevés sur ses aquarelles.
 
 ## Structure du site
-Page unique (index.html) :
+Page unique (index.php) :
 - **Header** : titre et sous-titre avec dates clés
 - **Section bio** : biographie repliable (details/summary, lisible sans JavaScript) avec liens externes (Wikipédia, Olympedia, Bénézit, Geneanet)
 - **Galerie** (#gallery) : les 21 aquarelles écrites directement dans le HTML, avec légendes ; un clic ouvre l'image en grand dans une fenêtre dialog
