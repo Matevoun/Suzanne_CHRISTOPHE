@@ -39,3 +39,25 @@ ServerSignature Off
 
 # Encodage UTF-8 pour les fichiers texte (llms.txt, etc.)
 AddCharset UTF-8 .txt
+# En-têtes de sécurité
+<IfModule mod_headers.c>
+    # HSTS : impose HTTPS pendant 1 an, sous-domaines compris
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    # Empêche le navigateur de deviner le type MIME
+    Header always set X-Content-Type-Options "nosniff"
+    # Referrer limité à l'origine lors d'un changement de site
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Interdit l'affichage du site dans une iframe d'un autre domaine
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Cache long pour les polices WOFF2 (et SVG)
+<IfModule mod_expires.c>
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
+
+# Type MIME des polices WOFF2
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+</IfModule>
