@@ -76,6 +76,17 @@ h1{font-family:'Cormorant',serif;font-size:3.5rem;font-weight:400;letter-spacing
     width: 100%; /* Underline qui s'anime au hover */
 }
 
+/* <details> : fonctionne sans JavaScript */
+.bio-details {
+    display: block;
+}
+.bio-details > summary {
+    list-style: none; /* masque le triangle natif */
+    cursor: pointer;
+}
+.bio-details > summary::-webkit-details-marker {
+    display: none;
+}
 .bio-toggle-wrapper {
     max-width: 800px;
     margin: 2rem auto 0;
@@ -86,6 +97,7 @@ h1{font-family:'Cormorant',serif;font-size:3.5rem;font-weight:400;letter-spacing
     box-sizing: border-box;
 }
 .bio-toggle {
+    box-sizing: border-box;
     width: 100%; /* ← pleine largeur du wrapper */
     background: #111;
     color: #fff;
@@ -107,25 +119,25 @@ h1{font-family:'Cormorant',serif;font-size:3.5rem;font-weight:400;letter-spacing
 .bio-toggle .arrow {
     transition: transform 0.3s ease;
 }
-.bio-toggle[aria-expanded="true"] .arrow {
+.bio-details[open] .arrow {
     transform: rotate(180deg);
 }
 .bio-content {
-    display: none; /* ← fermé par défaut */
+    display: none; /* ← fermé par défaut (details replié) */
     background: rgba(255,255,255,0.9);
     border-radius: 8px;
     margin-top: 1rem;
     box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 /* Flex activé seulement quand ouvert */
-.bio-content.open {
+.bio-details[open] .bio-content {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
     gap: 2.5rem; /* un peu plus d’air entre texte et photo */
 }
 .bio-content,
-.bio-content.open {
+.bio-details[open] .bio-content {
     width: 100%;
     max-width: 900px; /* plus large que le toggle en desktop */
     margin: 1rem auto 0;
@@ -136,6 +148,7 @@ h1{font-family:'Cormorant',serif;font-size:3.5rem;font-weight:400;letter-spacing
 .bio-content img.bio-photo {
     flex: 0 0 320px; /* ← un poil plus large */
     max-width: 320px;
+    height: auto; /* évite l'étirement dû à l'attribut height */
     border: 8px solid #fff;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     border-radius: 4px;
@@ -173,7 +186,7 @@ h1{font-family:'Cormorant',serif;font-size:3.5rem;font-weight:400;letter-spacing
 figure.item{break-inside:avoid;margin-bottom:3rem;}
 figure.item .thumb{display:block;}
 figure.item img{
-    width:100%;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,0.12);
+    width:100%;height:auto; /* height:auto : conserve le ratio malgré les attributs width/height */border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,0.12);
     transition:transform .3s ease;cursor:pointer;
 }
 figure.item img.oval {
@@ -339,7 +352,7 @@ footer a:hover{
         margin: 1rem auto 0; /* ← un poil moins de marge top sur tablette */
     }
     .bio-content,
-    .bio-content.open {
+    .bio-details[open] .bio-content {
         width: calc(95vw - 2rem); /* même largeur visible que le toggle */
         max-width: calc(95vw - 2rem);
         margin: 1rem auto 0;
@@ -396,7 +409,7 @@ footer a:hover{
         padding: 0.9rem 1.2rem;
     }
     .bio-content,
-    .bio-content.open {
+    .bio-details[open] .bio-content {
         margin: 1rem auto 0;
         width: calc(98vw - 1rem); /* même largeur visible que le toggle */
         max-width: calc(98vw - 1rem);
