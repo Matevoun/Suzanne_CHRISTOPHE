@@ -12,9 +12,16 @@ Le script remplace uniquement ce qui se trouve entre les marqueurs
 <!-- SIGNATURES:DEBUT --> / <!-- SIGNATURES:FIN --> dans index.html.
 Il ne touche à rien d'autre. Aucune dépendance : Python 3 standard.
 Les dimensions des miniatures sont lues dans l'en-tête des fichiers WebP.
+
+Il met aussi à jour le bloc JSON-LD des œuvres (entrées VisualArtwork) dans
+index.html, placé entre deux entrées JSON servant de marqueurs :
+{ "@type": "Thing", "@id": "https://suzannechristophe.fr/#oeuvres-debut" } et
+{ "@type": "Thing", "@id": "https://suzannechristophe.fr/#oeuvres-fin" }.
 """
 import html
+import json
 import os
+import re
 import struct
 import sys
 
@@ -65,6 +72,91 @@ def champ(parts, i):
 
 def valeur_ou_manquante(valeur, texte):
     return e(valeur) if valeur else f'<span class="missing">{texte}</span>'
+
+
+SITE = 'https://suzannechristophe.fr/'
+ID_SUZANNE = 'https://suzannechristophe.fr/#suzanne'
+ID_COLLECTION = 'https://suzannechristophe.fr/#collection'
+JSONLD_DEBUT = 'https://suzannechristophe.fr/#oeuvres-debut'
+JSONLD_FIN = 'https://suzannechristophe.fr/#oeuvres-fin'
+
+
+def lire_toiles():
+    """Retourne la liste des œuvres de data/toiles.txt sous forme de dictionnaires."""
+    oeuvres = []
+    for ligne in lire_lignes('data/toiles.txt'):
+        p = ligne.split('|')
+        f, t, l, d, tech, dim, prop, c, forme = (champ(p, i) for i in range(9))
+        oeuvres.append({'fichier': f, 'titre': t, 'lieu': l, 'date': d, 'technique': tech,
+                        'dimensions': dim, 'proprietaire': prop, 'commentaire': c, 'forme': forme})
+    return oeuvres
+
+
+def nombre(txt):
+    """'72,5' -> 72.5 ; '57' -> 57 (entier si possible)."""
+    v = float(txt.replace(',', '.'))
+    return int(v) if v.is_integer() else v
+
+
+def dimensions_cm(txt):
+    """'72,5x50,5 cm' -> (72.5, 50.5), dans l'ordre écrit dans toiles.txt."""
+    m = re.match(r'\s*([\d,.]+)\s*x\s*([\d,.]+)\s*cm', txt or '')
+    return (nombre(m.group(1)), nombre(m.group(2))) if m else None
+
+
+def generer_jsonld_oeuvres():
+    """Entrées VisualArtwork, uniquement à partir de data/toiles.txt."""
+    entrees = []
+    for o in lire_toiles():
+        nom = os.path.splitext(os.path.basename(o['fichier']))[0]
+        oeuvre = {
+            '@type': 'VisualArtwork',
+            '@id': f'{SITE}#oeuvre-{nom}',
+            'name': o['titre'] or 'Sans titre',
+            'creator': {'@id': ID_SUZANNE},
+            'artform': 'Aquarelle',
+        }
+        annee = bool(re.fullmatch(r'\d{4}', o['date']))
+        if annee:
+            oeuvre['dateCreated'] = o['date']
+        if o['technique']:
+            oeuvre['artMedium'] = o['technique']
+            if 'papier' in o['technique'].lower():
+                oeuvre['artworkSurface'] = 'Papier'
+        dims = dimensions_cm(o['dimensions'])
+        if dims:
+            oeuvre['width'] = {'@type': 'QuantitativeValue', 'value': dims[0], 'unitCode': 'CMT'}
+            oeuvre['height'] = {'@type': 'QuantitativeValue', 'value': dims[1], 'unitCode': 'CMT'}
+        oeuvre['image'] = SITE + o['fichier']
+        if o['lieu']:
+            oeuvre['locationCreated'] = {'@type': 'Place', 'name': o['lieu']}
+        # Description : seulement les infos de toiles.txt sans propriété dédiée
+        desc = []
+        if o['date'] and not annee:
+            desc.append(f'Date : {o["date"]}')
+        if o['commentaire']:
+            desc.append(o['commentaire'])
+        if o['proprietaire'] and o['proprietaire'] != 'Collection privée CHARREYRE':
+            desc.append(o['proprietaire'])
+        if desc:
+            oeuvre['description'] = '. '.join(x.rstrip('.') for x in desc) + '.'
+        if o['proprietaire'] == 'Collection privée CHARREYRE':
+            oeuvre['copyrightHolder'] = {'@id': ID_COLLECTION}
+            oeuvre['owner'] = {'@id': ID_COLLECTION}
+        entrees.append(oeuvre)
+    texte = json.dumps(entrees, ensure_ascii=False, indent=4)
+    lignes = texte.split('\n')[1:-1]  # sans les crochets
+    return '\n'.join('        ' + l for l in lignes), len(entrees)
+
+
+def remplacer_jsonld(contenu):
+    bloc, n = generer_jsonld_oeuvres()
+    motif = re.compile(
+        r'(\{ "@type": "Thing", "@id": "' + re.escape(JSONLD_DEBUT) + r'" \},?)(.*?)'
+        r'(\n\s*\{ "@type": "Thing", "@id": "' + re.escape(JSONLD_FIN) + r'" \})', re.S)
+    if not motif.search(contenu):
+        sys.exit('Marqueurs JSON-LD des œuvres introuvables dans index.html')
+    return motif.sub(lambda m: m.group(1) + bloc + ',' + m.group(3), contenu), n
 
 
 def generer_galerie():
@@ -148,9 +240,10 @@ def main():
     signatures, n2 = generer_signatures()
     contenu = remplacer(contenu, '<!-- GALERIE:DEBUT -->', '<!-- GALERIE:FIN -->', galerie)
     contenu = remplacer(contenu, '<!-- SIGNATURES:DEBUT -->', '<!-- SIGNATURES:FIN -->', signatures)
+    contenu, n3 = remplacer_jsonld(contenu)
     with open(chemin, 'w', encoding='utf-8') as f:
         f.write(contenu)
-    print(f'index.html mis à jour : {n1} œuvres, {n2} signatures.')
+    print(f'index.html mis à jour : {n1} œuvres, {n2} signatures, {n3} œuvres en JSON-LD.')
 
 
 if __name__ == '__main__':
