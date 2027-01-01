@@ -19,6 +19,7 @@ index.html, placé entre deux entrées JSON servant de marqueurs :
 { "@type": "Thing", "@id": "https://suzannechristophe.fr/#oeuvres-fin" }.
 """
 import html
+from xml.sax.saxutils import escape
 import json
 import os
 import re
@@ -159,6 +160,39 @@ def remplacer_jsonld(contenu):
     return motif.sub(lambda m: m.group(1) + bloc + ',' + m.group(3), contenu), n
 
 
+def generer_sitemap():
+    """Met à jour les images du sitemap.xml entre <!-- OEUVRES:DEBUT --> et <!-- OEUVRES:FIN -->."""
+    chemin = os.path.join(RACINE, 'sitemap.xml')
+    with open(chemin, encoding='utf-8') as f:
+        contenu = f.read()
+    lignes = []
+    portrait = 'img/Suzanne_peint.webp'
+    lignes.append('    <image:image>')
+    lignes.append(f'      <image:loc>{SITE}{portrait}</image:loc>')
+    lignes.append('      <image:title>Suzanne CHRISTOPHE en train de peindre</image:title>')
+    lignes.append('    </image:image>')
+    n = 0
+    for o in lire_toiles():
+        titre = o['titre'] or 'Sans titre'
+        lignes.append('    <image:image>')
+        lignes.append(f'      <image:loc>{escape(SITE + o["fichier"])}</image:loc>')
+        lignes.append(f'      <image:title>{escape(titre)}</image:title>')
+        details = [x for x in (o['lieu'], o['date'], o['technique'], o['dimensions']) if x]
+        if details:
+            lignes.append(f'      <image:caption>{escape("Suzanne CHRISTOPHE – " + titre + ". " + ", ".join(details))}</image:caption>')
+        lignes.append('    </image:image>')
+        n += 1
+    bloc = '\n'.join(lignes)
+    debut, fin = '<!-- OEUVRES:DEBUT -->', '<!-- OEUVRES:FIN -->'
+    i, j = contenu.find(debut), contenu.find(fin)
+    if i < 0 or j < 0 or j < i:
+        sys.exit('Marqueurs OEUVRES introuvables dans sitemap.xml')
+    contenu = contenu[:i + len(debut)] + '\n' + bloc + '\n    ' + contenu[j:]
+    with open(chemin, 'w', encoding='utf-8') as f:
+        f.write(contenu)
+    return n
+
+
 def generer_galerie():
     blocs = []
     for ligne in lire_lignes('data/toiles.txt'):
@@ -241,9 +275,10 @@ def main():
     contenu = remplacer(contenu, '<!-- GALERIE:DEBUT -->', '<!-- GALERIE:FIN -->', galerie)
     contenu = remplacer(contenu, '<!-- SIGNATURES:DEBUT -->', '<!-- SIGNATURES:FIN -->', signatures)
     contenu, n3 = remplacer_jsonld(contenu)
+    n4 = generer_sitemap()
     with open(chemin, 'w', encoding='utf-8') as f:
         f.write(contenu)
-    print(f'index.html mis à jour : {n1} œuvres, {n2} signatures, {n3} œuvres en JSON-LD.')
+    print(f'index.html mis à jour : {n1} œuvres, {n2} signatures, {n3} œuvres en JSON-LD ; sitemap.xml : {n4} œuvres + portrait.')
 
 
 if __name__ == '__main__':

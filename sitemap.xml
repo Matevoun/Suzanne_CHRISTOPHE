@@ -1,4 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://suzannechristophe.fr/</loc><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://suzannechristophe.fr/</loc>
+    <priority>1.0</priority>
+    <!-- OEUVRES:DEBUT -->
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/Suzanne_peint.webp</image:loc>
+      <image:title>Suzanne CHRISTOPHE en train de peindre</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/azalees-faience.webp</image:loc>
+      <image:title>Azalées en faïence</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Azalées en faïence. début XXe, Aquarelle sur papier, 72,5x50,5 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/ruelle-ombre.webp</image:loc>
+      <image:title>Ruelle ombragée</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Ruelle ombragée. début XXe, Aquarelle sur papier, 57x38,5 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/interieur-eglise.webp</image:loc>
+      <image:title>Intérieur d’église</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Intérieur d’église. début XXe, Aquarelle sur papier, 39x29 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/barques-echouees.webp</image:loc>
+      <image:title>Barques au fil de l’eau</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Barques au fil de l’eau. début XXe, Aquarelle sur papier, 38x28 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/epicerie-auvent.webp</image:loc>
+      <image:title>Épicerie de village</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Épicerie de village. début XXe, Aquarelle sur papier, 77x59 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/tour-reflet.webp</image:loc>
+      <image:title>Tour crénelée au loin</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Tour crénelée au loin. Tour Philippe-le-Bel, Villeneuve-lès-Avignon (Gard), début XXe, Aquarelle sur papier, 57x38 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/place-du-tertre-montmartre.webp</image:loc>
+      <image:title>Place du Tertre a Montmartre</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Place du Tertre a Montmartre. Paris (18e arrondissement), 1944, Aquarelle sur papier, 38x58 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/chateau-carrouges.webp</image:loc>
+      <image:title>Château de Carrouges</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Château de Carrouges. Carrouges (Orne, Normandie), début XXe, Aquarelle sur papier, 54,5x38,5 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/ane-dame-promenade.webp</image:loc>
+      <image:title>Route en Provence</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Route en Provence. Les Angles (Gard), début XXe, Aquarelle sur papier, 55,5x38,5 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/seine-pont-neuf-automne.webp</image:loc>
+      <image:title>Automne sur la Seine, Pont-Neuf</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Automne sur la Seine, Pont-Neuf. Paris (1er arrondissement), début XXe, Aquarelle sur papier, 55,5x74,5 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/anemones-vase-cristal-miroir.webp</image:loc>
+      <image:title>Anémones</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Anémones. début XXe, Aquarelle sur papier, 67,5x56 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/paris-quartier-trinite-saint-lazare.webp</image:loc>
+      <image:title>Quartier de la Trinité et Saint-Lazare</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Quartier de la Trinité et Saint-Lazare. Paris (9e arrondissement), début XXe, Aquarelle sur papier, 55,5x38 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/cloitre-saint-jean-chartreuse.webp</image:loc>
+      <image:title>La Rotonde de la fontaine Saint-Jean</image:title>
+      <image:caption>Suzanne CHRISTOPHE – La Rotonde de la fontaine Saint-Jean. Chartreuse de Villeneuve-lès-Avignon (Gard), début XXe, Aquarelle sur papier, 38,5x47 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/port-dinan.webp</image:loc>
+      <image:title>Le Port de Dinan</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Le Port de Dinan. Port de Dinan sur la Rance (Côtes-d'Armor, Bretagne), début XXe, Aquarelle sur papier, 34,5x28 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/douves-carrouges.webp</image:loc>
+      <image:title>Les jardins du château de Carrouges</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Les jardins du château de Carrouges. Carrouges (Orne, Normandie), début XXe, Aquarelle sur papier, 61x46 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/azalees-vase-bleu-1.webp</image:loc>
+      <image:title>Azalées au vase bleu 1</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Azalées au vase bleu 1. début XXe, Aquarelle sur papier, 11,6x8,6 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/eglise-villefranche.webp</image:loc>
+      <image:title>Rue de l'église</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Rue de l'église. Villefranche-sur-Mer (Alpes-Maritimes), début XXe, Aquarelle sur papier, 73,3x44,6 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/bouquet-anemones.webp</image:loc>
+      <image:title>Bouquet d'anémones</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Bouquet d'anémones. début XXe, Aquarelle sur papier, 37x27 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/marche-fleurs-quai-corse.webp</image:loc>
+      <image:title>Marché aux fleurs dans le brouillard</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Marché aux fleurs dans le brouillard. Paris (Marché aux fleurs de la Cité), début XXe, Aquarelle sur papier, 39x55 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/interieur-saint-merri-autel-vierge.webp</image:loc>
+      <image:title>Autel de la Vierge (Église Saint-Merri)</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Autel de la Vierge (Église Saint-Merri). Paris (4e arrondissement), début XXe, Aquarelle sur papier, 57,5x38 cm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://suzannechristophe.fr/img/azalees-vase-bleu-2.webp</image:loc>
+      <image:title>Azalées au vase bleu 2</image:title>
+      <image:caption>Suzanne CHRISTOPHE – Azalées au vase bleu 2. début XXe, Aquarelle sur papier, 11,4x8,9 cm</image:caption>
+    </image:image>
+    <!-- OEUVRES:FIN -->
+  </url>
 </urlset>
