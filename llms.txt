@@ -58,7 +58,8 @@ Le site présente aussi 9 exemples de signatures de l'artiste (paraphe au pincea
 Page unique (index.php) :
 - **Header** : titre et sous-titre avec dates clefs
 - **Section bio** : biographie repliable (details/summary, lisible sans JavaScript) avec liens externes (Wikipédia, Olympedia, Bénézit, Geneanet)
-- **Galerie** (#gallery) : les 21 aquarelles écrites directement dans le HTML, avec légendes ; un clic ouvre l'image en grand dans une fenêtre dialog
+- **Biographie** (#suzanne) : le lien https://suzannechristophe.fr/#suzanne ouvre directement la biographie dépliée
+- **Galerie** (#collection) : les 21 aquarelles écrites directement dans le HTML, avec légendes ; un clic ouvre l'image en grand dans une fenêtre dialog
 - **Signatures** (#signatures) : 9 signatures ; le JavaScript en montre 3, 2 ou 1 au hasard selon la largeur
 - **Footer** : crédits, réseaux sociaux (Instagram, Pinterest)
 

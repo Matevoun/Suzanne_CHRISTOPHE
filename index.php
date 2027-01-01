@@ -63,7 +63,7 @@ function partageEchapper($valeur) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Suzanne CHRISTOPHE - Aquarelliste Française 1900-1956</title>
     <meta name="description" content="Suzanne CHRISTOPHE (1900-1956), aquarelliste Française sociétaire des Artistes Français, mentionnée dans le Bénézit. Participante JO d'art 1932. Bouquets de fleurs et paysages.">
-    <link rel="canonical" href="https://suzannechristophe.fr/">
+    <link rel="canonical" href="https://suzannechristophe.fr">
     <meta name="robots" content="index,follow">
     <meta name="author" content="Mathieu CHARREYRE">
     <!-- Annees du copyright calculees par PHP : aucune mise a jour manuelle au 1er janvier -->
@@ -206,7 +206,7 @@ function partageEchapper($valeur) {
                         "@type": "ListItem",
                         "position": 3,
                         "name": "Galerie des oeuvres",
-                        "item": "https://suzannechristophe.fr/#gallery"
+                        "item": "https://suzannechristophe.fr/#collection"
                     }
                 ]
             }
@@ -878,14 +878,14 @@ function partageEchapper($valeur) {
     <!-- OEUVRES-JSONLD:FIN -->
 
     <!-- Open Graph / Rich snippets : image choisie par le bloc PHP du debut de page -->
-    <meta property="og:title" content="Suzanne CHRISTOPHE : aquarelles 1900-1956">
+    <meta property="og:title" content="Suzanne CHRISTOPHE : Aquarelles 1900-1956">
     <meta property="og:description" content="Aquarelliste Française sociétaire des Artistes Français (mention honorable 1939) et participante aux JO d&rsquo;art 1932 : fleurs, paysages. Collection privée.">
     <meta property="og:image" content="<?php echo partageEchapper($partage['url']); ?>">
     <meta property="og:image:type" content="<?php echo partageEchapper($partage['type']); ?>">
     <meta property="og:image:width" content="<?php echo partageEchapper($partage['width']); ?>">
     <meta property="og:image:height" content="<?php echo partageEchapper($partage['height']); ?>">
     <meta property="og:image:alt" content="<?php echo partageEchapper($partage['alt']); ?>">
-    <meta property="og:url" content="https://suzannechristophe.fr/">
+    <meta property="og:url" content="https://suzannechristophe.fr">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
 
@@ -908,7 +908,7 @@ function partageEchapper($valeur) {
     <link rel="manifest" href="img/favicon/site.webmanifest">
 
     <!-- Changer la version a chaque modification de style.css pour que les visiteurs rechargent le fichier -->
-    <link rel="stylesheet" href="style.css?v=20270101-2">
+    <link rel="stylesheet" href="style.css?v=20270101-3">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZMLFVER3DL"></script>
@@ -922,17 +922,18 @@ function partageEchapper($valeur) {
 </head>
 <body>
     <header>
-        <h1>Suzanne Christophe</h1>
+        <h1>Suzanne CHRISTOPHE</h1>
         <p class="subtitle">1900-1956&emsp;|&emsp;Aquarelliste&emsp;|&emsp;Sociétaire des Artistes Français (1931-45, mention 1939)&emsp;|&emsp;Jeux Olympiques d&rsquo;art Los Angeles 1932</p>
     </header>
 
     <!-- Section Bio / Histoire : le navigateur ouvre et ferme details sans JavaScript -->
-    <section class="bio-section">
-        <h2 class="sr-only">À propos de Suzanne Christophe</h2>
+    <!-- Ancre #suzanne : le lien https://suzannechristophe.fr/#suzanne arrive ici et le JavaScript deplie la biographie -->
+    <section class="bio-section" id="suzanne">
+        <h2 class="sr-only">À propos de Suzanne CHRISTOPHE</h2>
         <details class="bio-details">
         <summary class="bio-toggle-wrapper">
             <span class="bio-toggle">
-                À propos de Suzanne Christophe et de ce site <span class="arrow" aria-hidden="true">&#9660;</span>
+                À propos de Suzanne CHRISTOPHE et de ce site <span class="arrow" aria-hidden="true">&#9660;</span>
             </span>
         </summary>
         <div class="bio-content">
@@ -950,7 +951,8 @@ function partageEchapper($valeur) {
         </details>
     </section>
 
-    <main class="gallery" id="gallery">
+    <!-- Ancre #collection : meme nom que l identifiant de la collection dans les donnees structurees (ancien nom : #gallery) -->
+    <main class="gallery" id="collection">
         <h2 class="sr-only">Galerie des oeuvres</h2>
         <!-- Ne pas modifier ce bloc a la main : il est regenere depuis data/toiles.txt par -_Off-line/outils/generer-galerie.py -->
         <!-- GALERIE:DEBUT -->
@@ -1245,7 +1247,7 @@ function partageEchapper($valeur) {
             const legendeLightbox = lightbox.querySelector('.caption');
             let vignetteOrigine = null; // pour rendre le focus a la fermeture
 
-            document.querySelectorAll('#gallery a.thumb, #signatures a.thumb').forEach(lien => {
+            document.querySelectorAll('#collection a.thumb, #signatures a.thumb').forEach(lien => {
                 lien.addEventListener('click', event => {
                     event.preventDefault();
                     const vignette = lien.querySelector('img');
@@ -1308,6 +1310,24 @@ function partageEchapper($valeur) {
                 minuteur = setTimeout(afficherSignatures, 150);
             });
         }
+
+        // Ancres de la page : #suzanne deplie la biographie avant d y descendre,
+        // et l ancien lien #gallery mene desormais a #collection.
+        // Fonctionne a l arrivee sur la page comme lors d un clic sur un lien interne.
+        const suivreAncre = () => {
+            let cible = window.location.hash;
+            if (cible === '#gallery') {
+                history.replaceState(null, '', '#collection'); // on corrige l adresse sans recharger
+                cible = '#collection';
+            }
+            if (cible === '#suzanne') {
+                document.querySelector('#suzanne .bio-details').open = true; // deplie le bloc informatif
+            }
+            const element = cible.length > 1 ? document.getElementById(cible.slice(1)) : null;
+            if (element) element.scrollIntoView({ behavior: 'auto', block: 'start' });
+        };
+        suivreAncre();
+        window.addEventListener('hashchange', suivreAncre);
 
         // Navigation flottante : smooth et instantane
         const defilementDoux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;

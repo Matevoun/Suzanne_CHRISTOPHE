@@ -50,8 +50,9 @@
 - **Signatures** : écrites directement dans index.php (entre `<!-- SIGNATURES:DEBUT -->` et `<!-- SIGNATURES:FIN -->`), générées depuis data/signatures.txt (format: fichier| titre| date| note). Le JavaScript en affiche ensuite 3, 2 ou 1 au hasard selon la largeur ; sans JavaScript, les 9 sont visibles
 - **Mise à jour** : après modification de data/toiles.txt ou data/signatures.txt, régénérer le HTML depuis la racine du site avec `python3 -_Off-line/outils/generer-galerie.py` (Python 3 standard, rien à installer). Le site lui-même reste sans outil de build. Pour une nouvelle oeuvre, créer aussi sa miniature dans img/thumbs/ (même nom de fichier, 600 px de large, WebP qualité 80)
 - **Bio** : Texte statique avec liens externes stylisés, repliable via `<details>`/`<summary>` (fonctionne sans JavaScript)
+- **Ancres** : `#suzanne` (section biographie, le JavaScript déplie le bloc à l'arrivée ou au clic sur un lien interne) et `#collection` (galerie, même nom que l'identifiant de la collection dans le JSON-LD). L'ancien `#gallery` est redirigé vers `#collection` par le JavaScript
 - **Lightbox** : `<dialog>` natif ouvert par le JavaScript ; sans JavaScript, la vignette ouvre l'image en taille réelle
-- **Cache** : la feuille de style est appelée avec `style.css?v=20270101`. Changer ce numéro de version dans index.php à chaque modification de style.css pour forcer le rechargement chez les visiteurs
+- **Cache** : la feuille de style est appelée avec `style.css?v=20270101-3`. Changer ce numéro de version dans index.php à chaque modification de style.css pour forcer le rechargement chez les visiteurs
 
 ## Images de partage
 - **Paysage** : `img/og/suzanne-christophe-og.jpg` (1200x630), par défaut, notamment Facebook, LinkedIn, X (Twitter), Slack, Google et Discord.

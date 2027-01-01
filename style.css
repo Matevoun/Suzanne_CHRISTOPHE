@@ -202,18 +202,18 @@ figure.item .caption{
 .missing{color:#666;font-style:italic;font-size:0.9rem!important;}
 
 /* Messages d etat */
-#gallery > .empty-state{
+#collection > .empty-state{
     width:100%;text-align:center;padding:6rem 2rem;
     column-span:all;break-inside:avoid;
 }
-#gallery > .empty-state .big{
+#collection > .empty-state .big{
     font-size:2.6rem;font-weight:600;margin-bottom:1.2rem;color:#c33;
 }
-#gallery > .empty-state .small{
+#collection > .empty-state .small{
     font-size:1.4rem;opacity:0.85;color:#c33;
 }
-#gallery > .empty-state:not(.error) .big,
-#gallery > .empty-state:not(.error) .small{color:#666;}
+#collection > .empty-state:not(.error) .big,
+#collection > .empty-state:not(.error) .small{color:#666;}
 
 /* Lightbox : <dialog> natif, image respecte le ratio, jamais deformee */
 .lightbox{
