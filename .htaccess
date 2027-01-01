@@ -1,30 +1,31 @@
 # .htaccess pour suzannechristophe.fr
-# Configuration Apache - Redirections & Sécurité
+# Configuration Apache - Redirections & Securite
 
-# Activation du module de réécriture
+# Activation du module de reecriture
 RewriteEngine On
 
 # Redirection WWW vers non-WWW
-# Exemple: www.suzannechristophe.fr → suzannechristophe.fr
+# Exemple: www.suzannechristophe.fr vers suzannechristophe.fr
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
 # Redirection HTTP vers HTTPS
-# Force l'utilisation du protocole sécurisé
+# Force l utilisation du protocole securise
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-# Page d'accueil en PHP (année du copyright dynamique)
+# Servir index.php par defaut : PHP calcule l annee du copyright a chaque visite
 DirectoryIndex index.php index.html
 
-# Redirection de /index.php et de l'ancien /index.html vers la racine
+# Redirection de /index.php et de l ancien /index.html vers la racine
+# Redirection permanente : les anciens liens et les moteurs de recherche arrivent sur une seule adresse
 RewriteCond %{THE_REQUEST} \s/+index\.(php|html)[\s?] [NC]
 RewriteRule ^index\.(php|html)$ / [R=301,L]
 
-# Désactivation de la signature Apache (sécurité)
+# Desactivation de la signature Apache (securite)
 ServerSignature Off
 
-# Protection contre le hotlinking d'images (optionnel)
+# Protection contre le hotlinking d images (optionnel)
 # RewriteCond %{HTTP_REFERER} !^$
 # RewriteCond %{HTTP_REFERER} !^https?://(www\.)?suzannechristophe\.fr [NC]
 # RewriteRule \.(jpg|jpeg|png|webp|gif|svg)$ - [F,L]
@@ -46,25 +47,26 @@ ServerSignature Off
 
 # Encodage UTF-8 pour les fichiers texte (llms.txt, etc.)
 AddCharset UTF-8 .txt
-# En-têtes de sécurité
+# En-tetes de securite
 <IfModule mod_headers.c>
     # HSTS : impose HTTPS pendant 1 an, sous-domaines compris
     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-    # Empêche le navigateur de deviner le type MIME
+    # Empeche le navigateur de deviner le type MIME
     Header always set X-Content-Type-Options "nosniff"
-    # Referrer limité à l'origine lors d'un changement de site
+    # Referrer limite a l origine lors d un changement de site
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
-    # Interdit l'affichage du site dans une iframe d'un autre domaine
+    # Interdit l affichage du site dans une iframe d un autre domaine
     Header always set X-Frame-Options "SAMEORIGIN"
 </IfModule>
 
 # Cache long pour les polices WOFF2 (et SVG)
+# Ces fichiers changent rarement : le navigateur les garde un an pour accelerer les visites suivantes
 <IfModule mod_expires.c>
     ExpiresByType font/woff2 "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
 </IfModule>
 
-# Type MIME des polices WOFF2
+# Type MIME des polices WOFF2, pour que le navigateur les reconnaisse correctement
 <IfModule mod_mime.c>
     AddType font/woff2 .woff2
 </IfModule>

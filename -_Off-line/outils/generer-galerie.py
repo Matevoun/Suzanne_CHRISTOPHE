@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Génère la galerie des œuvres et les signatures directement dans index.php,
-à partir de data/toiles.txt et data/signatures.txt.
+Genere la galerie des oeuvres et les signatures directement dans index.php,
+a partir de data/toiles.txt et data/signatures.txt.
 
 Usage (depuis la racine du site) :
     python3 -_Off-line/outils/generer-galerie.py
@@ -10,13 +10,13 @@ Usage (depuis la racine du site) :
 Le script remplace uniquement ce qui se trouve entre les marqueurs
 <!-- GALERIE:DEBUT --> / <!-- GALERIE:FIN --> et
 <!-- SIGNATURES:DEBUT --> / <!-- SIGNATURES:FIN --> dans index.php.
-Il ne touche à rien d'autre. Aucune dépendance : Python 3 standard.
-Les dimensions des miniatures sont lues dans l'en-tête des fichiers WebP.
+Il ne touche a rien d autre. Aucune dependance : Python 3 standard.
+Les dimensions des miniatures sont lues dans l en-tete des fichiers WebP.
 
-Il régénère aussi tout le bloc JSON-LD dédié aux œuvres (entrées VisualArtwork),
-placé dans index.php entre les commentaires HTML
+Il regenere aussi tout le bloc JSON-LD dedie aux oeuvres (entrees VisualArtwork),
+place dans index.php entre les commentaires HTML
 <!-- OEUVRES-JSONLD:DEBUT --> et <!-- OEUVRES-JSONLD:FIN -->.
-Enfin, il met à jour les images de sitemap.xml entre
+Enfin, il met a jour les images de sitemap.xml entre
 <!-- OEUVRES:DEBUT --> et <!-- OEUVRES:FIN -->.
 """
 import html
@@ -26,17 +26,25 @@ import os
 import re
 import struct
 import sys
+import unicodedata
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 
 def e(texte):
-    """Échappe &, <, > et " pour insertion dans du HTML."""
-    return html.escape((texte or '').strip(), quote=True)
+    """Echappe le HTML et convertit les symboles en entites, en gardant les lettres accentuees."""
+    texte = html.escape(normaliser(texte or '').strip(), quote=True)
+    entites = {'\u00a9': '&copy;', '\u00ab': '&laquo;', '\u00bb': '&raquo;',
+               '\u2019': '&rsquo;', '\u2003': '&emsp;'}
+    return ''.join(
+        entites.get(ch, f'&#{ord(ch)};')
+        if ord(ch) > 127 and not unicodedata.category(ch).startswith('L') else ch
+        for ch in texte
+    )
 
 
 def dimensions_webp(chemin):
-    """Retourne (largeur, hauteur) d'un fichier WebP, ou None."""
+    """Retourne (largeur, hauteur) d un fichier WebP, ou None."""
     try:
         with open(chemin, 'rb') as f:
             d = f.read(64)
@@ -59,13 +67,24 @@ def dimensions_webp(chemin):
 
 
 def attributs_taille(chemin_relatif):
+    """Indique la taille de l image pour que la page ne bouge pas pendant son chargement."""
     dims = dimensions_webp(os.path.join(RACINE, chemin_relatif))
     return f' width="{dims[0]}" height="{dims[1]}"' if dims else ''
 
 
+def normaliser(texte):
+    """Separe les ligatures et arrete le script si un tiret long a ete saisi dans les donnees."""
+    texte = texte.replace('\u0153', 'oe')
+    texte = re.sub('\u0152(?=[A-Z])', 'OE', texte).replace('\u0152', 'Oe')
+    if re.search('[\u2013\u2014]', texte):
+        sys.exit('Tiret long interdit : utiliser une virgule, des parentheses ou deux-points dans : ' + texte)
+    return texte
+
+
 def lire_lignes(chemin):
+    """Lit les lignes utiles d un fichier de donnees, en ignorant les commentaires."""
     with open(os.path.join(RACINE, chemin), encoding='utf-8') as f:
-        return [l.strip() for l in f if l.strip() and not l.strip().startswith('#')]
+        return [normaliser(l.strip()) for l in f if l.strip() and not l.strip().startswith('#')]
 
 
 def champ(parts, i):
@@ -73,6 +92,7 @@ def champ(parts, i):
 
 
 def valeur_ou_manquante(valeur, texte):
+    """Affiche la valeur connue ou une mention discrete quand l information manque."""
     return e(valeur) if valeur else f'<span class="missing">{texte}</span>'
 
 
@@ -84,7 +104,7 @@ JSONLD_FIN = '<!-- OEUVRES-JSONLD:FIN -->'
 
 
 def lire_toiles():
-    """Retourne la liste des œuvres de data/toiles.txt sous forme de dictionnaires."""
+    """Retourne la liste des oeuvres de data/toiles.txt sous forme de dictionnaires."""
     oeuvres = []
     for ligne in lire_lignes('data/toiles.txt'):
         p = ligne.split('|')
@@ -101,13 +121,13 @@ def nombre(txt):
 
 
 def dimensions_cm(txt):
-    """'72,5x50,5 cm' -> (72.5, 50.5), dans l'ordre écrit dans toiles.txt."""
+    """'72,5x50,5 cm' -> (72.5, 50.5), dans l ordre ecrit dans toiles.txt."""
     m = re.match(r'\s*([\d,.]+)\s*x\s*([\d,.]+)\s*cm', txt or '')
     return (nombre(m.group(1)), nombre(m.group(2))) if m else None
 
 
 def generer_jsonld_oeuvres():
-    """Entrées VisualArtwork, uniquement à partir de data/toiles.txt."""
+    """Entrees VisualArtwork, uniquement a partir de data/toiles.txt."""
     entrees = []
     for o in lire_toiles():
         nom = os.path.splitext(os.path.basename(o['fichier']))[0]
@@ -132,7 +152,7 @@ def generer_jsonld_oeuvres():
         oeuvre['image'] = SITE + o['fichier']
         if o['lieu']:
             oeuvre['locationCreated'] = {'@type': 'Place', 'name': o['lieu']}
-        # Description : seulement les infos de toiles.txt sans propriété dédiée
+        # Description : seulement les infos de toiles.txt sans propriete dediee
         desc = []
         if o['date'] and not annee:
             desc.append(f'Date : {o["date"]}')
@@ -148,7 +168,7 @@ def generer_jsonld_oeuvres():
         entrees.append(oeuvre)
     donnees = {'@context': 'https://schema.org', '@graph': entrees}
     texte = json.dumps(donnees, ensure_ascii=False, indent=4)
-    # Évite qu'un texte puisse fermer la balise <script>
+    # Evite qu un texte puisse fermer la balise <script>
     texte = texte.replace('<', '\\u003c')
     texte = '\n'.join('    ' + l for l in texte.split('\n'))
     bloc = '    <script type="application/ld+json">' + '\n' + texte + '\n' + '    </script>'
@@ -156,7 +176,7 @@ def generer_jsonld_oeuvres():
 
 
 def remplacer_jsonld(contenu):
-    """Régénère tout le second bloc JSON-LD, entre les deux commentaires HTML."""
+    """Regenere tout le second bloc JSON-LD, entre les deux commentaires HTML."""
     bloc, n = generer_jsonld_oeuvres()
     i = contenu.find(JSONLD_DEBUT)
     j = contenu.find(JSONLD_FIN)
@@ -167,7 +187,7 @@ def remplacer_jsonld(contenu):
 
 
 def generer_sitemap():
-    """Met à jour les images du sitemap.xml entre <!-- OEUVRES:DEBUT --> et <!-- OEUVRES:FIN -->."""
+    """Met a jour les images du sitemap.xml entre <!-- OEUVRES:DEBUT --> et <!-- OEUVRES:FIN -->."""
     chemin = os.path.join(RACINE, 'sitemap.xml')
     with open(chemin, encoding='utf-8') as f:
         contenu = f.read()
@@ -185,7 +205,7 @@ def generer_sitemap():
         lignes.append(f'      <image:title>{escape(titre)}</image:title>')
         details = [x for x in (o['lieu'], o['date'], o['technique'], o['dimensions']) if x]
         if details:
-            lignes.append(f'      <image:caption>{escape("Suzanne CHRISTOPHE – " + titre + ". " + ", ".join(details))}</image:caption>')
+            lignes.append(f'      <image:caption>{escape("Suzanne CHRISTOPHE : " + titre + ". " + ", ".join(details))}</image:caption>')
         lignes.append('    </image:image>')
         n += 1
     bloc = '\n'.join(lignes)
@@ -200,6 +220,7 @@ def generer_sitemap():
 
 
 def generer_galerie():
+    """Construit les vignettes et leurs legendes en HTML, lisibles par les moteurs de recherche sans JavaScript."""
     blocs = []
     for ligne in lire_lignes('data/toiles.txt'):
         p = ligne.split('|')
@@ -215,7 +236,7 @@ def generer_galerie():
             details.append(tech[0].lower() + tech[1:])
         if d:
             details.append(d)
-        alt = e(f'{titre}, par Suzanne CHRISTOPHE' + (' – ' + ', '.join(details) if details else ''))
+        alt = e(f'{titre}, par Suzanne CHRISTOPHE' + (' : ' + ', '.join(details) if details else ''))
         classe = ' oval' if forme == 'oval' else ''
         if not os.path.exists(os.path.join(RACINE, vignette)):
             print(f'Attention : miniature absente {vignette}', file=sys.stderr)
@@ -226,14 +247,14 @@ def generer_galerie():
         if l:
             legende.append(f'                        <p class="location">{e(l)}</p>')
         legende.append(
-            f'                        <p>{valeur_ou_manquante(d, "date inconnue")} — '
+            f'                        <p>{valeur_ou_manquante(d, "date inconnue")}, '
             f'{valeur_ou_manquante(tech, "technique inconnue")}<br>'
-            f'{valeur_ou_manquante(dim, "dim. non renseignées")} — '
+            f'{valeur_ou_manquante(dim, "dim. non renseignées")}, '
             f'{valeur_ou_manquante(prop, "propriétaire inconnu")}</p>')
         if c:
             legende.append(f'                        <p class="note">{e(c)}</p>')
         legende.append('                    </div>')
-        # Sans JavaScript, le lien ouvre l'image en taille réelle ; le JS ouvre la lightbox.
+        # Sans JavaScript, le lien ouvre l image en taille reelle ; le JS ouvre la lightbox.
         bloc = [
             '            <figure class="item">',
             f'                <a href="{e(f)}" class="thumb"><img src="{e(vignette)}" alt="{alt}" title="{alt}"'
@@ -246,15 +267,16 @@ def generer_galerie():
 
 
 def generer_signatures():
+    """Ecrit toutes les signatures dans la page ; le JavaScript en choisit ensuite quelques unes a afficher."""
     blocs = []
     for ligne in lire_lignes('data/signatures.txt'):
         p = ligne.split('|')
         f, t, d, note = (champ(p, i) for i in range(4))
-        # « Signature Ruelle ombragée » -> « Signature de Suzanne CHRISTOPHE sur l'œuvre « Ruelle ombragée » »
+        # "Signature Ruelle ombragee" -> "Signature de Suzanne CHRISTOPHE sur l oeuvre "Ruelle ombragee""
         oeuvre = t[len('Signature '):].strip() if t.startswith('Signature ') else t
         alt = 'Signature de Suzanne CHRISTOPHE'
         if oeuvre:
-            alt += f' sur l’œuvre « {oeuvre} »'
+            alt += f' sur l’oeuvre « {oeuvre} »'
         if note:
             alt += f', {note[0].lower() + note[1:]}'
         if d:
@@ -280,6 +302,7 @@ def generer_signatures():
 
 
 def remplacer(contenu, debut, fin, nouveau):
+    """Remplace uniquement le contenu entre deux marqueurs et arrete le script si un marqueur manque."""
     i = contenu.find(debut)
     j = contenu.find(fin)
     if i < 0 or j < 0 or j < i:
@@ -289,6 +312,7 @@ def remplacer(contenu, debut, fin, nouveau):
 
 
 def main():
+    """Met a jour la page et le sitemap ensemble pour que leur contenu reste coherent."""
     chemin = os.path.join(RACINE, 'index.php')
     with open(chemin, encoding='utf-8') as f:
         contenu = f.read()
@@ -300,7 +324,7 @@ def main():
     n4 = generer_sitemap()
     with open(chemin, 'w', encoding='utf-8') as f:
         f.write(contenu)
-    print(f'index.php mis à jour : {n1} œuvres, {n2} signatures, {n3} œuvres en JSON-LD ; sitemap.xml : {n4} œuvres + portrait.')
+    print(f'index.php mis à jour : {n1} oeuvres, {n2} signatures, {n3} oeuvres en JSON-LD ; sitemap.xml : {n4} oeuvres + portrait.')
 
 
 if __name__ == '__main__':

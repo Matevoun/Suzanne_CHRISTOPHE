@@ -1,7 +1,7 @@
 # Suzanne CHRISTOPHE - Aquarelliste Française (1900-1956)
 
 ## Vue d'ensemble du site
-Ce site présente l'œuvre et la biographie de Suzanne CHRISTOPHE, aquarelliste française du XXe siècle. C'est un site vitrine statique, écrit à la main en HTML, CSS et JavaScript, créé par Mathieu CHARREYRE, petit-neveu de l'artiste, pour préserver et partager la collection familiale d'aquarelles.
+Ce site présente l'oeuvre et la biographie de Suzanne CHRISTOPHE, aquarelliste française du XXe siècle. C'est un site vitrine statique, écrit à la main en HTML, CSS et JavaScript, créé par Mathieu CHARREYRE, petit-neveu de l'artiste, pour préserver et partager la collection familiale d'aquarelles.
 
 URL : https://suzannechristophe.fr
 
@@ -19,7 +19,7 @@ URL : https://suzannechristophe.fr
   - Participante aux concours d'art des Jeux Olympiques de Los Angeles 1932 (représentant la Belgique)
   - Mentionnée dans le dictionnaire Bénézit
 
-## Œuvre artistique
+## Oeuvre artistique
 Suzanne CHRISTOPHE était spécialisée dans l'aquarelle, avec un style léger et lumineux. Ses thèmes principaux :
 - Bouquets de fleurs (anémones, azalées, etc.)
 - Paysages normands
@@ -27,36 +27,36 @@ Suzanne CHRISTOPHE était spécialisée dans l'aquarelle, avec un style léger e
 - Paysages parisiens
 
 ## Les 21 aquarelles présentées
-Format : titre — lieu (si connu), date, technique, dimensions, collection. Source : data/toiles.txt.
+Format : titre, puis lieu (si connu), date, technique, dimensions, collection. Source : data/toiles.txt.
 
-- **Azalées en faïence** — début XXe, Aquarelle sur papier, 72,5x50,5 cm, Collection privée CHARREYRE. Le cache-pot réel existe toujours — https://suzannechristophe.fr/img/azalees-faience.webp
-- **Ruelle ombragée** — début XXe, Aquarelle sur papier, 57x38,5 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/ruelle-ombre.webp
-- **Intérieur d’église** — début XXe, Aquarelle sur papier, 39x29 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/interieur-eglise.webp
-- **Barques au fil de l’eau** — début XXe, Aquarelle sur papier, 38x28 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/barques-echouees.webp
-- **Épicerie de village** — début XXe, Aquarelle sur papier, 77x59 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/epicerie-auvent.webp
-- **Tour crénelée au loin** — Tour Philippe-le-Bel, Villeneuve-lès-Avignon (Gard), début XXe, Aquarelle sur papier, 57x38 cm, Collection privée CHARREYRE. Un « personnage mystérieux » semble venir depuis l’arbre à gauche — https://suzannechristophe.fr/img/tour-reflet.webp
-- **Place du Tertre a Montmartre** — Paris (18e arrondissement), 1944, Aquarelle sur papier, 38x58 cm, Collection privée CHARREYRE. Cachet de la Société des Artistes Français — https://suzannechristophe.fr/img/place-du-tertre-montmartre.webp
-- **Château de Carrouges** — Carrouges (Orne, Normandie), début XXe, Aquarelle sur papier, 54,5x38,5 cm, Collection privée CHARREYRE. Exp. au Salon des Artistes Français 1939 (cat. 642) — https://suzannechristophe.fr/img/chateau-carrouges.webp
-- **Route en Provence** — Les Angles (Gard), début XXe, Aquarelle sur papier, 55,5x38,5 cm, Collection privée CHARREYRE. La dame et son âne. Avec Mr Louis A. MONTAGNE — https://suzannechristophe.fr/img/ane-dame-promenade.webp
-- **Automne sur la Seine, Pont-Neuf** — Paris (1er arrondissement), début XXe, Aquarelle sur papier, 55,5x74,5 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/seine-pont-neuf-automne.webp
-- **Anémones** — début XXe, Aquarelle sur papier, 67,5x56 cm, Collection privée CHARREYRE. Exposition au "Salon de l'Union des Femmes Peintres et Sculpteurs" en exempté — https://suzannechristophe.fr/img/anemones-vase-cristal-miroir.webp
-- **Quartier de la Trinité et Saint-Lazare** — Paris (9e arrondissement), début XXe, Aquarelle sur papier, 55,5x38 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/paris-quartier-trinite-saint-lazare.webp
-- **La Rotonde de la fontaine Saint-Jean** — Chartreuse de Villeneuve-lès-Avignon (Gard), début XXe, Aquarelle sur papier, 38,5x47 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/cloitre-saint-jean-chartreuse.webp
-- **Le Port de Dinan** — Port de Dinan sur la Rance (Côtes-d'Armor, Bretagne), début XXe, Aquarelle sur papier, 34,5x28 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/port-dinan.webp
-- **Les jardins du château de Carrouges** — Carrouges (Orne, Normandie), début XXe, Aquarelle sur papier, 61x46 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/douves-carrouges.webp
-- **Azalées au vase bleu 1** — début XXe, Aquarelle sur papier, 11,6x8,6 cm, Collection privée CHARREYRE. Médaillon aquarellé — https://suzannechristophe.fr/img/azalees-vase-bleu-1.webp
-- **Rue de l'église** — Villefranche-sur-Mer (Alpes-Maritimes), début XXe, Aquarelle sur papier, 73,3x44,6 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/eglise-villefranche.webp
-- **Bouquet d'anémones** — début XXe, Aquarelle sur papier, 37x27 cm, Collection privée inconnue. Vente au enchères Drouot du 23/04/2020 (Lot 238) — https://suzannechristophe.fr/img/bouquet-anemones.webp
-- **Marché aux fleurs dans le brouillard** — Paris (Marché aux fleurs de la Cité), début XXe, Aquarelle sur papier, 39x55 cm, Collection privée CHARREYRE — https://suzannechristophe.fr/img/marche-fleurs-quai-corse.webp
-- **Autel de la Vierge (Église Saint-Merri)** — Paris (4e arrondissement), début XXe, Aquarelle sur papier, 57,5x38 cm, Collection privée CHARREYRE. Exp. au Salon des Artistes Français 1939 (cat. 641) — https://suzannechristophe.fr/img/interieur-saint-merri-autel-vierge.webp
-- **Azalées au vase bleu 2** — début XXe, Aquarelle sur papier, 11,4x8,9 cm, Collection privée CHARREYRE. Médaillon aquarellé — https://suzannechristophe.fr/img/azalees-vase-bleu-2.webp
+- **Azalées en faïence** : début XXe, Aquarelle sur papier, 72,5x50,5 cm, Collection privée CHARREYRE. Le cache-pot réel existe toujours. Image : https://suzannechristophe.fr/img/azalees-faience.webp
+- **Ruelle ombragée** : début XXe, Aquarelle sur papier, 57x38,5 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/ruelle-ombre.webp
+- **Intérieur d’église** : début XXe, Aquarelle sur papier, 39x29 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/interieur-eglise.webp
+- **Barques au fil de l’eau** : début XXe, Aquarelle sur papier, 38x28 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/barques-echouees.webp
+- **Épicerie de village** : début XXe, Aquarelle sur papier, 77x59 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/epicerie-auvent.webp
+- **Tour crénelée au loin** : Tour Philippe-le-Bel, Villeneuve-lès-Avignon (Gard), début XXe, Aquarelle sur papier, 57x38 cm, Collection privée CHARREYRE. Un « personnage mystérieux » semble venir depuis l’arbre à gauche. Image : https://suzannechristophe.fr/img/tour-reflet.webp
+- **Place du Tertre a Montmartre** : Paris (18e arrondissement), 1944, Aquarelle sur papier, 38x58 cm, Collection privée CHARREYRE. Cachet de la Société des Artistes Français. Image : https://suzannechristophe.fr/img/place-du-tertre-montmartre.webp
+- **Château de Carrouges** : Carrouges (Orne, Normandie), début XXe, Aquarelle sur papier, 54,5x38,5 cm, Collection privée CHARREYRE. Exp. au Salon des Artistes Français 1939 (cat. 642). Image : https://suzannechristophe.fr/img/chateau-carrouges.webp
+- **Route en Provence** : Les Angles (Gard), début XXe, Aquarelle sur papier, 55,5x38,5 cm, Collection privée CHARREYRE. La dame et son âne. Avec Mr Louis A. MONTAGNE. Image : https://suzannechristophe.fr/img/ane-dame-promenade.webp
+- **Automne sur la Seine, Pont-Neuf** : Paris (1er arrondissement), début XXe, Aquarelle sur papier, 55,5x74,5 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/seine-pont-neuf-automne.webp
+- **Anémones** : début XXe, Aquarelle sur papier, 67,5x56 cm, Collection privée CHARREYRE. Exposition au "Salon de l'Union des Femmes Peintres et Sculpteurs" en exempté. Image : https://suzannechristophe.fr/img/anemones-vase-cristal-miroir.webp
+- **Quartier de la Trinité et Saint-Lazare** : Paris (9e arrondissement), début XXe, Aquarelle sur papier, 55,5x38 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/paris-quartier-trinite-saint-lazare.webp
+- **La Rotonde de la fontaine Saint-Jean** : Chartreuse de Villeneuve-lès-Avignon (Gard), début XXe, Aquarelle sur papier, 38,5x47 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/cloitre-saint-jean-chartreuse.webp
+- **Le Port de Dinan** : Port de Dinan sur la Rance (Côtes-d'Armor, Bretagne), début XXe, Aquarelle sur papier, 34,5x28 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/port-dinan.webp
+- **Les jardins du château de Carrouges** : Carrouges (Orne, Normandie), début XXe, Aquarelle sur papier, 61x46 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/douves-carrouges.webp
+- **Azalées au vase bleu 1** : début XXe, Aquarelle sur papier, 11,6x8,6 cm, Collection privée CHARREYRE. Médaillon aquarellé. Image : https://suzannechristophe.fr/img/azalees-vase-bleu-1.webp
+- **Rue de l'église** : Villefranche-sur-Mer (Alpes-Maritimes), début XXe, Aquarelle sur papier, 73,3x44,6 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/eglise-villefranche.webp
+- **Bouquet d'anémones** : début XXe, Aquarelle sur papier, 37x27 cm, Collection privée inconnue. Vente au enchères Drouot du 23/04/2020 (Lot 238). Image : https://suzannechristophe.fr/img/bouquet-anemones.webp
+- **Marché aux fleurs dans le brouillard** : Paris (Marché aux fleurs de la Cité), début XXe, Aquarelle sur papier, 39x55 cm, Collection privée CHARREYRE. Image : https://suzannechristophe.fr/img/marche-fleurs-quai-corse.webp
+- **Autel de la Vierge (Église Saint-Merri)** : Paris (4e arrondissement), début XXe, Aquarelle sur papier, 57,5x38 cm, Collection privée CHARREYRE. Exp. au Salon des Artistes Français 1939 (cat. 641). Image : https://suzannechristophe.fr/img/interieur-saint-merri-autel-vierge.webp
+- **Azalées au vase bleu 2** : début XXe, Aquarelle sur papier, 11,4x8,9 cm, Collection privée CHARREYRE. Médaillon aquarellé. Image : https://suzannechristophe.fr/img/azalees-vase-bleu-2.webp
 
 ## Signatures
 Le site présente aussi 9 exemples de signatures de l'artiste (paraphe au pinceau), relevés sur ses aquarelles.
 
 ## Structure du site
 Page unique (index.php) :
-- **Header** : titre et sous-titre avec dates clés
+- **Header** : titre et sous-titre avec dates clefs
 - **Section bio** : biographie repliable (details/summary, lisible sans JavaScript) avec liens externes (Wikipédia, Olympedia, Bénézit, Geneanet)
 - **Galerie** (#gallery) : les 21 aquarelles écrites directement dans le HTML, avec légendes ; un clic ouvre l'image en grand dans une fenêtre dialog
 - **Signatures** (#signatures) : 9 signatures ; le JavaScript en montre 3, 2 ou 1 au hasard selon la largeur
@@ -65,7 +65,7 @@ Page unique (index.php) :
 ## Fonctionnalités techniques
 - HTML5, CSS3 et JavaScript vanilla, sans framework ni outil de build
 - Aucune ressource externe chargée par la page, hormis Google Analytics : polices WOFF2 locales (Cormorant, Crimson Text), images WebP locales
-- Galerie, signatures, données structurées des œuvres et sitemap générés depuis data/toiles.txt et data/signatures.txt par -_Off-line/outils/generer-galerie.py, puis servis en HTML statique
+- Galerie, signatures, données structurées des oeuvres et sitemap générés depuis data/toiles.txt et data/signatures.txt par -_Off-line/outils/generer-galerie.py, puis servis en HTML statique
 - Miniatures WebP (600 px de large) dans la grille ; image en taille réelle seulement dans la fenêtre d'agrandissement
 - Design responsive, navigation flottante
 
@@ -73,7 +73,7 @@ Page unique (index.php) :
 - Titre : "Suzanne CHRISTOPHE - Aquarelliste Française 1900-1956"
 - Description : "Suzanne CHRISTOPHE (1900-1956), aquarelliste Française sociétaire des Artistes Français, mentionnée dans le Bénézit. Participante JO d'art 1932. Bouquets de fleurs et paysages."
 - Schema.org (JSON-LD) : Person (Suzanne CHRISTOPHE), collection familiale, WebSite, WebPage, fil d'Ariane BreadcrumbList et une entrée VisualArtwork par aquarelle
-- Sitemap : https://suzannechristophe.fr/sitemap.xml (avec les images des œuvres)
+- Sitemap : https://suzannechristophe.fr/sitemap.xml (avec les images des oeuvres)
 - Image de partage : https://suzannechristophe.fr/img/og/suzanne-christophe-og.jpg
 
 ## Créateur
@@ -90,4 +90,4 @@ Mathieu CHARREYRE - Petit-neveu de Suzanne CHRISTOPHE, propriétaire de la colle
 - Dépôt Github public : https://github.com/Matevoun/Suzanne_CHRISTOPHE
 
 ## Objectif du site
-Préserver le patrimoine artistique familial, présenter l'œuvre d'une artiste méconnue mais talentueuse, et faciliter la découverte de ses aquarelles pour les amateurs d'art et collectionneurs.
+Préserver le patrimoine artistique familial, présenter l'oeuvre d'une artiste méconnue mais talentueuse, et faciliter la découverte de ses aquarelles pour les amateurs d'art et collectionneurs.
