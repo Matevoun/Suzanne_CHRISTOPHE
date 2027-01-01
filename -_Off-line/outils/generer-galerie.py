@@ -69,8 +69,7 @@ def valeur_ou_manquante(valeur, texte):
 
 def generer_galerie():
     blocs = []
-    for n, ligne in enumerate(lire_lignes('data/toiles.txt')):
-        id_ = 'i' + str(n + 1).zfill(2)
+    for ligne in lire_lignes('data/toiles.txt'):
         p = ligne.split('|')
         f, t, l, d, tech, dim, prop, c, forme = (champ(p, i) for i in range(9))
         nom = os.path.basename(f)
@@ -95,19 +94,13 @@ def generer_galerie():
         if c:
             legende.append(f'                        <p class="note">{e(c)}</p>')
         legende.append('                    </div>')
+        # Sans JavaScript, le lien ouvre l'image en taille réelle ; le JS ouvre la lightbox.
         bloc = [
             '            <figure class="item">',
-            f'                <a href="#{id_}" class="thumb"><img src="{e(vignette)}" alt="{alt}" title="{alt}"'
+            f'                <a href="{e(f)}" class="thumb"><img src="{e(vignette)}" alt="{alt}" title="{alt}"'
             f'{attributs_taille(vignette)} class="thumb{classe}" loading="lazy" decoding="async"></a>',
             *legende,
             '            </figure>',
-            '',
-            f'            <div class="lightbox" id="{id_}">',
-            '                <a href="#" class="close">×</a>',
-            '                <a href="#" class="overlay-close"></a>',
-            f'                <img src="{e(f)}" class="big-img{classe}">',
-            *legende,
-            '            </div>',
         ]
         blocs.append('\n'.join(bloc))
     return '\n'.join(blocs), len(blocs)
@@ -115,8 +108,7 @@ def generer_galerie():
 
 def generer_signatures():
     blocs = []
-    for n, ligne in enumerate(lire_lignes('data/signatures.txt')):
-        id_ = 's' + str(n + 1).zfill(2)
+    for ligne in lire_lignes('data/signatures.txt'):
         p = ligne.split('|')
         f, t, d, note = (champ(p, i) for i in range(4))
         alt = e(f'Signature – {t or "Suzanne CHRISTOPHE"}')
@@ -130,17 +122,10 @@ def generer_signatures():
         legende.append('                </div>')
         bloc = [
             '            <figure class="item">',
-            f'                <a href="#{id_}" class="thumb"><img src="{e(f)}" alt="{alt}" title="{alt}"'
+            f'                <a href="{e(f)}" class="thumb"><img src="{e(f)}" alt="{alt}" title="{alt}"'
             f'{attributs_taille(f)} loading="lazy" decoding="async"></a>',
             *legende,
             '            </figure>',
-            '',
-            f'            <div class="lightbox" id="{id_}">',
-            '                <a href="#" class="close">×</a>',
-            '                <a href="#" class="overlay-close"></a>',
-            f'                <img src="{e(f)}" class="big-img">',
-            *legende,
-            '            </div>',
         ]
         blocs.append('\n'.join(bloc))
     return '\n'.join(blocs), len(blocs)
