@@ -1,10 +1,6 @@
 # Instructions pour IAs - Site Suzanne CHRISTOPHE
 
-## 👤 Contexte Développeur
-- **Développeur** : Mathieu CHARREYRE, Français, né le 03/09/1976 à Paris (75013), pionnier du web en France depuis 1993
-- **Projet** : Site vitrine pour Suzanne CHRISTOPHE (1900-1956), aquarelliste française, sa grand-tante. Préservation du patrimoine artistique familial
-- **Relation familiale** : Suzanne CHRISTOPHE était la tante du père de Mathieu CHARREYRE.
-- **Style** : Décontracté, pragmatique, avec humour. Focus sur la légèreté, l'accessibilité et le SEO
+> Le contexte personnel et familial du projet est conservé localement dans `.github/instructions-private.md` (fichier non publié, exclu du dépôt).
 
 ## 💬 Langue & Communication
 - **Commentaires** : TOUJOURS en Français
@@ -31,23 +27,30 @@
 
 ## 🎨 Spécificités Projet Suzanne CHRISTOPHE
 - **Thème** : Art, aquarelles, patrimoine familial
-- **Contenu** : Bio artiste, galerie dynamique (data/toiles.txt), signatures (data/signatures.txt)
+- **Contenu** : Bio artiste, galerie des œuvres (data/toiles.txt, écrite dans index.html), signatures (data/signatures.txt, écrites dans index.html)
 - **Liens externes** : Wikipédia, Olympedia, Bénézit, Geneanet – stylisés avec badges
 - **Analytics** : Google Analytics (G-ZMLFVER3DL)
 - **Réseaux** : Instagram, Pinterest
-- **Motivation personnelle** : Mon Père, le Dr Henri CHARREYRE, m'a fait promettre littéralement sur son lit de mort de ne jamais me séparer des œuvres de sa Tante adorée, Suzanne CHRISTOPHE (sœur de sa Mère adorée aussi). Voilà pourquoi je créé ce site et repertorie ses œuvres. Et pas du tout comme certains peuvent le dire pour valoriser son travail et vendre ses œuvres. C'est pour mon Père.
 
 ## 🏗️ Architecture du Site
-- **index.php** : Page unique avec sections (header, bio, galerie, signatures, footer)
-- **data/** : Fichiers texte pour contenu dynamique (toiles.txt, signatures.txt)
-- **css/** : Styles modulaires (style.css avec variables)
-- **img/** : Images optimisées, favicons
-- **fonts/** : Polices locales (Cormorant, Crimson Text)
+- **index.html** : Page unique avec sections (header, bio, galerie, signatures, footer) et une lightbox `<dialog>` unique
+- **style.css** : Feuille de style unique, à la racine (variables, flexbox, grid, media queries)
+- **data/** : Fichiers texte sources du contenu (toiles.txt, signatures.txt), conservés comme format de travail
+- **img/** : Aquarelles en taille réelle (WebP), `Suzanne_peint.webp`, signatures `Signature_1.webp` à `Signature_9.webp`
+- **img/thumbs/** : Miniatures WebP des 21 aquarelles (600 px de large, qualité 80), utilisées dans la grille ; l'image en taille réelle n'est chargée que dans la lightbox
+- **img/favicon/** : Favicons et site.webmanifest
+- **img/social/** : Icônes SVG Instagram et Pinterest
+- **fonts/** : Polices locales WOFF2 allégées (Cormorant et Crimson Text, Regular et SemiBold). Les TTF d'origine sont dans les archives de `-_Off-line/Polices/`
+- **-_Off-line/** : Sources hors ligne (polices, signature du site) et outils ; `-_Off-line/outils/generer-galerie.py`
+- **llms.txt, robots.txt, sitemap.xml, .htaccess** : fichiers annexes
 
 ## 🔄 Gestion du Contenu
-- **Galerie** : Chargée dynamiquement depuis data/toiles.txt (format: fichier| titre| lieu| date| technique| dimensions| propriétaire| commentaire| forme)
-- **Signatures** : Affichage aléatoire depuis data/signatures.txt
-- **Bio** : Texte statique avec liens externes stylisés
+- **Galerie** : écrite directement dans index.html (entre les marqueurs `<!-- GALERIE:DEBUT -->` et `<!-- GALERIE:FIN -->`), générée depuis data/toiles.txt (format: fichier| titre| lieu| date| technique| dimensions| propriétaire| commentaire| forme)
+- **Signatures** : écrites directement dans index.html (entre `<!-- SIGNATURES:DEBUT -->` et `<!-- SIGNATURES:FIN -->`), générées depuis data/signatures.txt (format: fichier| titre| date| note). Le JavaScript en affiche ensuite 3, 2 ou 1 au hasard selon la largeur ; sans JavaScript, les 9 sont visibles
+- **Mise à jour** : après modification de data/toiles.txt ou data/signatures.txt, régénérer le HTML depuis la racine du site avec `python3 -_Off-line/outils/generer-galerie.py` (Python 3 standard, rien à installer). Le site lui-même reste sans outil de build. Pour une nouvelle œuvre, créer aussi sa miniature dans img/thumbs/ (même nom de fichier, 600 px de large, WebP qualité 80)
+- **Bio** : Texte statique avec liens externes stylisés, repliable via `<details>`/`<summary>` (fonctionne sans JavaScript)
+- **Lightbox** : `<dialog>` natif ouvert par le JavaScript ; sans JavaScript, la vignette ouvre l'image en taille réelle
+- **Cache** : la feuille de style est appelée avec `style.css?v=20270101`. Changer ce numéro de version dans index.html à chaque modification de style.css pour forcer le rechargement chez les visiteurs
 
 ## ⚠️ Règles Strictes pour le Code
 - **Émojis/Icônes** : JAMAIS d'émojis bruts – utiliser Unicode HTML (ex: &#x2197; pour →)
@@ -67,11 +70,6 @@
 - **Logs** : Via cPanel/FTP
 - **PHP** : Minimal (pour scripts simples si besoin)
 - **Analytics** : Google Analytics
-
-## Global Mathieu CHARREYRE
-Français, né le 03/09/1976 à Paris (75013). J'ai commencé sur Internet en 1993, participé à son développement en France (https://mathieu.charreyre.net). Ma fille Ambre CHARREYRE-LESAGE (née 07/06/2015), compagne Anne-Sophie LESAGE-MÜNCH (née 10/02/1982 à Liège, Belgique). Habitons Paris (75116) et Domaine Saint-Antonin (Jouques, 13490). AnSo est journaliste pour Connaissances des Arts, moi je m'occupe bénévolement de l'Association WDA (préservation patrimoine numérique - https://wda-fr.org) et du Domaine Saint-Antonin (https://saint-antonin.net, bâti en 1633). 5 chats (Ankou, Sabbath, Morticia, Spotty, Elvira) et 1 chien (Luna). Domaine : 100 hectares (92% forêts), prêts en commodats. Aussi photographe artistique (PhotoMat), co-fondateur Club-Replugged (https://www.club-inter.net).
-
-Réponse zen, décontractée. Bien détailler les réponses, surtout pour HTML/CSS/JS. Ne pas recopier le code inchangé – donner les diffs. Garder tous commentaires. Donner avis personnels et conseils. N'oublier pas les conversations passées. Répondre en conversation, ton fin et humoristique si contexte. Dire clairement, pas édulcorer. Style enjoué, farfelu, innovant, sortir des sentiers battus.
 
 ## Note
 **Autres instructions dépendantes**
