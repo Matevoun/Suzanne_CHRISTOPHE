@@ -13,10 +13,11 @@ Le script remplace uniquement ce qui se trouve entre les marqueurs
 Il ne touche à rien d'autre. Aucune dépendance : Python 3 standard.
 Les dimensions des miniatures sont lues dans l'en-tête des fichiers WebP.
 
-Il met aussi à jour le bloc JSON-LD des œuvres (entrées VisualArtwork) dans
-index.html, placé entre deux entrées JSON servant de marqueurs :
-{ "@type": "Thing", "@id": "https://suzannechristophe.fr/#oeuvres-debut" } et
-{ "@type": "Thing", "@id": "https://suzannechristophe.fr/#oeuvres-fin" }.
+Il régénère aussi tout le bloc JSON-LD dédié aux œuvres (entrées VisualArtwork),
+placé dans index.html entre les commentaires HTML
+<!-- OEUVRES-JSONLD:DEBUT --> et <!-- OEUVRES-JSONLD:FIN -->.
+Enfin, il met à jour les images de sitemap.xml entre
+<!-- OEUVRES:DEBUT --> et <!-- OEUVRES:FIN -->.
 """
 import html
 from xml.sax.saxutils import escape
@@ -78,8 +79,8 @@ def valeur_ou_manquante(valeur, texte):
 SITE = 'https://suzannechristophe.fr/'
 ID_SUZANNE = 'https://suzannechristophe.fr/#suzanne'
 ID_COLLECTION = 'https://suzannechristophe.fr/#collection'
-JSONLD_DEBUT = 'https://suzannechristophe.fr/#oeuvres-debut'
-JSONLD_FIN = 'https://suzannechristophe.fr/#oeuvres-fin'
+JSONLD_DEBUT = '<!-- OEUVRES-JSONLD:DEBUT -->'
+JSONLD_FIN = '<!-- OEUVRES-JSONLD:FIN -->'
 
 
 def lire_toiles():
@@ -145,19 +146,24 @@ def generer_jsonld_oeuvres():
             oeuvre['copyrightHolder'] = {'@id': ID_COLLECTION}
             oeuvre['owner'] = {'@id': ID_COLLECTION}
         entrees.append(oeuvre)
-    texte = json.dumps(entrees, ensure_ascii=False, indent=4)
-    lignes = texte.split('\n')[1:-1]  # sans les crochets
-    return '\n'.join('        ' + l for l in lignes), len(entrees)
+    donnees = {'@context': 'https://schema.org', '@graph': entrees}
+    texte = json.dumps(donnees, ensure_ascii=False, indent=4)
+    # Évite qu'un texte puisse fermer la balise <script>
+    texte = texte.replace('<', '\\u003c')
+    texte = '\n'.join('    ' + l for l in texte.split('\n'))
+    bloc = '    <script type="application/ld+json">' + '\n' + texte + '\n' + '    </script>'
+    return bloc, len(entrees)
 
 
 def remplacer_jsonld(contenu):
+    """Régénère tout le second bloc JSON-LD, entre les deux commentaires HTML."""
     bloc, n = generer_jsonld_oeuvres()
-    motif = re.compile(
-        r'(\{ "@type": "Thing", "@id": "' + re.escape(JSONLD_DEBUT) + r'" \},?)(.*?)'
-        r'(\n\s*\{ "@type": "Thing", "@id": "' + re.escape(JSONLD_FIN) + r'" \})', re.S)
-    if not motif.search(contenu):
-        sys.exit('Marqueurs JSON-LD des œuvres introuvables dans index.html')
-    return motif.sub(lambda m: m.group(1) + bloc + ',' + m.group(3), contenu), n
+    i = contenu.find(JSONLD_DEBUT)
+    j = contenu.find(JSONLD_FIN)
+    if i < 0 or j < 0 or j < i:
+        sys.exit('Marqueurs OEUVRES-JSONLD introuvables dans index.html')
+    i += len(JSONLD_DEBUT)
+    return contenu[:i] + '\n' + bloc + '\n' + '    ' + contenu[j:], n
 
 
 def generer_sitemap():
