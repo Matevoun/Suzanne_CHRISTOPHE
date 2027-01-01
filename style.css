@@ -55,7 +55,7 @@ h1{font-family:'Cormorant',serif;font-size:3.5rem;font-weight:400;letter-spacing
 }
 .bio-link-badge:hover {
     background: #E8E4D8; /* Beige légèrement plus foncé au hover */
-    color: #D2691E; /* Couleur hover */
+    color: #8B4513; /* Texte inchangé : #D2691E manquait de contraste sur ce fond */
 }
 .bio-link-badge::after {
     content: ' →'; /* Petite flèche droite pour lien externe */
@@ -195,9 +195,9 @@ figure.item img.oval {
 figure.item:hover img{transform:scale(1.04);} /* zoom uniquement sur miniature */
 
 figure.item .caption{
-    padding:1.2rem 0.5rem 0;text-align:center;font-size:0.98rem;opacity:0.9;
+    padding:1.2rem 0.5rem 0;text-align:center;font-size:0.98rem;
 }
-.missing{color:#999;font-style:italic;font-size:0.9rem!important;}
+.missing{color:#666;font-style:italic;font-size:0.9rem!important;}
 
 /* Messages d’état */
 #gallery > .empty-state{
