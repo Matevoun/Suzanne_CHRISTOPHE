@@ -201,8 +201,15 @@ def generer_galerie():
         nom = os.path.basename(f)
         vignette = 'img/thumbs/' + nom
         titre = t or 'Sans titre'
-        lieu = f' ({l})' if l else ''
-        alt = e(f'Suzanne CHRISTOPHE – {titre}{lieu}')
+        # Texte alternatif : titre, lieu, date et technique quand ils sont connus
+        details = []
+        if l:
+            details.append(l)
+        if tech:
+            details.append(tech[0].lower() + tech[1:])
+        if d:
+            details.append(d)
+        alt = e(f'{titre}, par Suzanne CHRISTOPHE' + (' – ' + ', '.join(details) if details else ''))
         classe = ' oval' if forme == 'oval' else ''
         if not os.path.exists(os.path.join(RACINE, vignette)):
             print(f'Attention : miniature absente {vignette}', file=sys.stderr)
@@ -237,7 +244,16 @@ def generer_signatures():
     for ligne in lire_lignes('data/signatures.txt'):
         p = ligne.split('|')
         f, t, d, note = (champ(p, i) for i in range(4))
-        alt = e(f'Signature – {t or "Suzanne CHRISTOPHE"}')
+        # « Signature Ruelle ombragée » -> « Signature de Suzanne CHRISTOPHE sur l'œuvre « Ruelle ombragée » »
+        oeuvre = t[len('Signature '):].strip() if t.startswith('Signature ') else t
+        alt = 'Signature de Suzanne CHRISTOPHE'
+        if oeuvre:
+            alt += f' sur l’œuvre « {oeuvre} »'
+        if note:
+            alt += f', {note[0].lower() + note[1:]}'
+        if d:
+            alt += f', {d}'
+        alt = e(alt)
         legende = [
             '                <div class="caption">',
             f'                    <h3>{e(t or "Signature")}</h3>',
