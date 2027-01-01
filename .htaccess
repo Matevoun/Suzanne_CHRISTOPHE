@@ -57,6 +57,12 @@ AddCharset UTF-8 .txt
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     # Interdit l affichage du site dans une iframe d un autre domaine
     Header always set X-Frame-Options "SAMEORIGIN"
+    # La page d accueil choisit son image de partage selon le User-Agent (bloc PHP de index.php).
+    # Le serveur remplace l en-tete Vary envoye par PHP : on ajoute donc User-Agent ici,
+    # pour que les caches intermediaires ne servent pas la mauvaise image a un reseau.
+    <FilesMatch "\.php$">
+        Header merge Vary "User-Agent"
+    </FilesMatch>
 </IfModule>
 
 # Cache long pour les polices WOFF2 (et SVG)
